@@ -2,4 +2,4 @@
 
 ## Contributors
 
-- **Frozican** — Main Developer
+- **Frozican** — Developer
