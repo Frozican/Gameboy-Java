@@ -9,7 +9,12 @@ A Java-based Nintendo Game Boy (DMG) emulator project. The core is being built i
 - **Timer:** DIV, TIMA, TMA and TAC with divider-driven increments and delayed overflow reload.
 - **Interrupts:** five interrupt sources, enable/request registers, priority selection and CPU interrupt entry.
 
-This is a partial core, not yet a complete emulator. The PPU/LCD, audio, cartridge controllers, joypad, DMA, boot ROM and many CPU opcodes are still missing.
+## Defined APIs (implementation pending)
+
+- **Input:** `Button` and `Joypad` define the eight physical buttons and the JOYP register contract.
+- **Graphics:** `Ppu` defines T-cycle stepping, LCD state/modes and the 160x144 ARGB framebuffer contract.
+
+These interfaces are ready for parallel development. The concrete joypad and PPU implementations, plus their MemoryBus integration, are not implemented yet.
 
 ## Complete project structure
 
@@ -18,7 +23,7 @@ The tree below shows the repository layout, including documentation files in the
 ```text
 Gameboy-Java/
 ├── README.md                         # Project overview, status, structure and build instructions
-├── ARCHITECTURE.md                   # Core components, execution flow and current limitations
+├── ARCHITECTURE.md                   # Core components, API contracts, execution flow and limitations
 ├── CONTRIBUTORS.md                  # Project contributors
 ├── pom.xml                           # Maven configuration, Java version and test dependencies
 ├── docs/
@@ -43,12 +48,15 @@ Gameboy-Java/
     │   │               ├── timer/
     │   │               │   ├── Timer.java            # Divider, programmable timer and timer interrupt
     │   │               │   └── README.md             # Timer package notes
+    │   │               ├── input/
+    │   │               │   ├── Button.java           # Game Boy physical button enum
+    │   │               │   ├── Joypad.java           # Joypad/JOYP hardware interface
+    │   │               │   └── README.md             # Input API contract and integration notes
+    │   │               ├── graphics/
+    │   │               │   ├── Ppu.java              # PPU timing, LCD mode and framebuffer interface
+    │   │               │   └── README.md             # Graphics API contract and integration notes
     │   │               ├── cartridge/
     │   │               │   └── README.md             # Planned ROM loading and cartridge/MBC handling
-    │   │               ├── graphics/
-    │   │               │   └── README.md             # Planned PPU, LCD and rendering logic
-    │   │               ├── input/
-    │   │               │   └── README.md             # Planned Game Boy joypad input
     │   │               └── emulator/
     │   │                   └── README.md             # Planned emulator startup and component coordination
     │   └── resources/
@@ -71,10 +79,10 @@ Gameboy-Java/
 | `src/main/java/.../cpu/` | CPU registers, flags, opcode decoding/execution and interrupt handling |
 | `src/main/java/.../memory/` | 16-bit address bus, memory map and memory-mapped hardware registers |
 | `src/main/java/.../timer/` | DIV/TIMA/TMA/TAC and timer-driven interrupt requests |
+| `src/main/java/.../input/` | Physical button state and JOYP register contract |
+| `src/main/java/.../graphics/` | PPU timing, LCD modes, tiles, sprites and frame output |
 | `src/main/java/.../cartridge/` | ROM loading, cartridge metadata and memory bank controllers (planned) |
-| `src/main/java/.../graphics/` | PPU, LCD registers, tiles, sprites and frame rendering (planned) |
-| `src/main/java/.../input/` | Button state and joypad register (planned) |
-| `src/main/java/.../emulator/` | Emulator lifecycle, main execution loop and component coordination (planned) |
+| `src/main/java/.../emulator/` | Emulator lifecycle, main execution loop and component coordination |
 | `src/main/resources/` | Runtime configuration and other application resources |
 | `src/test/java/` | Automated tests for individual components and their interactions |
 
@@ -98,4 +106,4 @@ Open the project as a Maven project in IntelliJ IDEA, Eclipse or VS Code.
 
 ## Accuracy notes
 
-The current MMU is a foundation, not a complete hardware-accurate bus. Timer timing follows a divider-edge model, but subtle hardware quirks and interactions will need dedicated tests as more components are added. The directory tree also includes planned subsystems; their README files describe intended responsibilities and do not mean those systems are already implemented.
+The current MMU is a foundation, not a complete hardware-accurate bus. Timer timing follows a divider-edge model, but subtle hardware quirks and interactions will need dedicated tests as more components are added. The interfaces in `input/` and `graphics/` are contracts for upcoming implementations, not completed hardware emulation.
