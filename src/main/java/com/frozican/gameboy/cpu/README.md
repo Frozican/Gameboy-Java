@@ -1,5 +1,3 @@
 # CPU
 
-This package implements the Game Boy's CPU.
-
-It should contain the CPU registers and flags, instruction decoding, opcode execution, and cycle accounting. Keep memory access behind the emulator's memory interface so CPU instructions do not need to know how individual memory devices are implemented.
+Contains the LR35902 CPU core, register state, instruction decoding/execution and interrupt controller. The current implementation is an intentionally incomplete first instruction set; unsupported opcodes throw an exception so missing functionality is visible.

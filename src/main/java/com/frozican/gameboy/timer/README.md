@@ -1,5 +1,3 @@
 # Timer
 
-This package implements the Game Boy timer and divider hardware.
-
-Keep timer registers, counter behavior, and interrupt requests here. Timer progression should be driven by emulated clock cycles so it remains synchronized with CPU execution.
+Implements DIV and the programmable TIMA/TMA/TAC timer, including divider-edge increments, overflow reload delay and timer interrupt requests.
