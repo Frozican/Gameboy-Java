@@ -3,3 +3,4 @@
 ## Contributors
 
 - **Frozican** — Developer
+- **Cametendo** — Developer
